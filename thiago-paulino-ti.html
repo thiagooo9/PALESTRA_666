@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiago Paulino da Silva – Área de TI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --accent3: #10b981;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: rgba(0,212,255,0.15);
+      --font-display: 'Syne', sans-serif;
+      --font-mono: 'Space Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-display);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(10,14,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo {
+      font-weight: 800; font-size: 1.1rem; color: var(--accent);
+      letter-spacing: 0.05em; text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 0.85rem;
+      font-family: var(--font-mono); transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer;
+      background: none; border: none; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px;
+      background: var(--text); border-radius: 2px; transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none; position: fixed; top: 60px; left: 0; right: 0;
+      background: var(--surface); padding: 1.5rem 2rem;
+      flex-direction: column; gap: 1.2rem; z-index: 99;
+      border-bottom: 1px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: var(--text); text-decoration: none;
+      font-family: var(--font-mono); font-size: 0.95rem;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 6rem 2rem 4rem;
+      position: relative; overflow: hidden; text-align: center;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 30%, rgba(0,212,255,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(124,58,237,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--accent); letter-spacing: 0.2em; text-transform: uppercase;
+      border: 1px solid var(--border); padding: 0.35rem 1rem;
+      border-radius: 999px; margin-bottom: 2rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 800;
+      line-height: 1.05; margin-bottom: 1.5rem;
+      animation: fadeUp 0.7s ease 0.1s both;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p {
+      max-width: 620px; font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted); margin-bottom: 2.5rem;
+      animation: fadeUp 0.7s ease 0.2s both;
+    }
+    .hero-badges {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center;
+      animation: fadeUp 0.7s ease 0.3s both;
+    }
+    .badge {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      padding: 0.4rem 1rem; border-radius: 999px;
+      border: 1px solid; display: inline-flex; align-items: center; gap: 0.4rem;
+    }
+    .badge.blue  { border-color: var(--accent);  color: var(--accent);  background: rgba(0,212,255,0.06); }
+    .badge.purple{ border-color: var(--accent2); color: var(--accent2); background: rgba(124,58,237,0.06); }
+    .badge.green { border-color: var(--accent3); color: var(--accent3); background: rgba(16,185,129,0.06); }
+    .scroll-hint {
+      margin-top: 3rem; color: var(--muted);
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em;
+      animation: bounce 2s infinite 1s;
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em;
+      color: var(--accent); text-transform: uppercase; margin-bottom: 0.5rem;
+    }
+    h2.section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 800;
+      margin-bottom: 2.5rem; line-height: 1.1;
+    }
+    h2.section-title span { color: var(--accent); }
+
+    /* ─── SOBRE ─── */
+    #sobre { background: var(--surface); }
+    .sobre-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem; align-items: start;
+    }
+    .sobre-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; }
+    .highlight-card {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+    }
+    .highlight-card .icon {
+      font-size: 1.8rem; flex-shrink: 0;
+    }
+    .highlight-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .highlight-card p { font-size: 0.85rem; color: var(--muted); margin: 0; }
+    .sobre-cards { display: flex; flex-direction: column; gap: 1rem; }
+
+    /* ─── UNIP ─── */
+    #unip { background: var(--bg); }
+    .formula-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem; padding: 2rem;
+      font-family: var(--font-mono); font-size: 0.9rem;
+    }
+    .formula-box .formula {
+      font-size: 1.1rem; color: var(--accent);
+      margin: 1rem 0; font-weight: 700;
+    }
+    .formula-row {
+      display: flex; justify-content: space-between; flex-wrap: wrap;
+      gap: 0.5rem; margin: 0.4rem 0; color: var(--muted);
+    }
+    .formula-row span { color: var(--text); }
+    .unip-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.8rem;
+      font-family: var(--font-mono);
+    }
+    .chip-green { background: rgba(16,185,129,0.15); color: var(--accent3); border: 1px solid rgba(16,185,129,0.3); }
+    .chip-blue  { background: rgba(0,212,255,0.1);   color: var(--accent);  border: 1px solid rgba(0,212,255,0.2); }
+
+    /* ─── TECH ─── */
+    #tecnologia { background: var(--surface); }
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .tech-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .tech-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+    .tech-card h3 {
+      font-size: 0.95rem; font-weight: 700; margin-bottom: 1rem;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tech-card ul { list-style: none; }
+    .tech-card ul li {
+      font-size: 0.85rem; color: var(--muted); padding: 0.3rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .tech-card ul li::before { content: '▸'; color: var(--accent); font-size: 0.7rem; }
+    .tech-card ul li:last-child { border-bottom: none; }
+
+    /* ─── CURSOS ─── */
+    #cursos { background: var(--bg); }
+    .cursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+    .curso-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.5rem;
+      position: relative; overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .curso-card:hover { border-color: var(--accent2); transform: translateY(-4px); }
+    .curso-card .nivel {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--accent2); letter-spacing: 0.1em; text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .curso-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .curso-card .duracao {
+      font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted);
+    }
+
+    /* ─── FACULDADES ─── */
+    #faculdades { background: var(--surface); }
+    .fac-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 1rem;
+    }
+    .fac-item {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 1rem;
+      display: flex; align-items: center; gap: 0.75rem;
+      transition: border-color 0.3s;
+    }
+    .fac-item { cursor: pointer; text-decoration: none; color: var(--text); }
+    .fac-item:hover { border-color: var(--accent3); transform: translateY(-2px); }
+    .fac-rank {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--accent); min-width: 24px;
+    }
+    .fac-name { font-size: 0.85rem; font-weight: 600; flex: 1; }
+    .fac-link-icon { font-size: 0.7rem; color: var(--muted); opacity: 0; transition: opacity 0.2s; }
+    .fac-item:hover .fac-link-icon { opacity: 1; }
+
+    /* ─── SALÁRIOS ─── */
+    #salarios { background: var(--bg); }
+    .salary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .salary-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 2rem 1.5rem; text-align: center;
+      position: relative; overflow: hidden;
+      transition: transform 0.3s;
+    }
+    .salary-card:hover { transform: translateY(-4px); }
+    .salary-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+    }
+    .salary-card.jr::before  { background: var(--accent3); }
+    .salary-card.pl::before  { background: var(--accent); }
+    .salary-card.sr::before  { background: var(--accent2); }
+    .salary-level {
+      font-family: var(--font-mono); font-size: 0.75rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .salary-range {
+      font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+    .salary-card.jr  .salary-range { color: var(--accent3); }
+    .salary-card.pl  .salary-range { color: var(--accent); }
+    .salary-card.sr  .salary-range { color: var(--accent2); }
+    .salary-exp { font-size: 0.8rem; color: var(--muted); font-family: var(--font-mono); }
+    .salary-note {
+      margin-top: 2rem; padding: 1rem 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border); border-radius: 0.75rem;
+      font-size: 0.85rem; color: var(--muted);
+      font-family: var(--font-mono);
+    }
+
+    /* ─── ÁREAS ─── */
+    #areas { background: var(--surface); }
+    .areas-tabs {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;
+    }
+    .tab-btn {
+      background: var(--surface2); border: 1px solid var(--border);
+      color: var(--muted); font-family: var(--font-display);
+      font-size: 0.8rem; padding: 0.5rem 1.2rem; border-radius: 999px;
+      cursor: pointer; transition: all 0.2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--accent); color: var(--bg);
+      border-color: var(--accent);
+    }
+    .tab-content { display: none; }
+    .tab-content.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; }
+    .area-chip {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 0.75rem; padding: 0.75rem 1rem;
+      font-size: 0.85rem; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .area-chip::before { content: '⚡'; font-size: 0.75rem; }
+
+    /* ─── ROADMAP ─── */
+    #roadmap { background: var(--bg); }
+    .roadmap-list { display: flex; flex-direction: column; gap: 1.5rem; max-width: 720px; }
+    .roadmap-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .roadmap-num {
+      width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+      background: var(--surface); border: 2px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+      color: var(--accent);
+    }
+    .roadmap-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .roadmap-item p { font-size: 0.85rem; color: var(--muted); }
+
+    /* ─── ENGENHARIAS ─── */
+    #engenharias { background: var(--surface); }
+    .eng-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+    }
+    .eng-card {
+      background: var(--surface2); border: 1px solid var(--border);
+      border-radius: 1rem; padding: 1.5rem;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .eng-card:hover { border-color: var(--accent3); transform: translateY(-4px); }
+    .eng-card .emoji { font-size: 2rem; margin-bottom: 0.75rem; }
+    .eng-card h3 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.75rem; }
+    .eng-card p { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.5rem; }
+    .eng-salary {
+      font-family: var(--font-mono); font-size: 0.8rem;
+      color: var(--accent3); font-weight: 700;
+    }
+
+    /* ─── CONTATO ─── */
+    #contato { background: var(--bg); }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 1.5rem; padding: 3rem 2rem; text-align: center;
+      max-width: 600px; margin: 0 auto;
+    }
+    .contact-card h3 { font-size: 1.5rem; font-weight: 800; margin-bottom: 0.5rem; }
+    .contact-card p { color: var(--muted); margin-bottom: 2rem; }
+    .contact-links { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .contact-btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.75rem 1.8rem; border-radius: 999px;
+      font-family: var(--font-display); font-weight: 700; font-size: 0.9rem;
+      text-decoration: none; transition: all 0.2s; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent); color: var(--bg);
+    }
+    .btn-primary:hover { background: #00b8e6; }
+    .btn-outline {
+      border: 2px solid var(--accent); color: var(--accent);
+      background: transparent;
+    }
+    .btn-outline:hover { background: rgba(0,212,255,0.1); }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--surface); padding: 2rem;
+      text-align: center; border-top: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted);
+    }
+
+    /* ─── DIVIDER ─── */
+    .divider { height: 1px; background: var(--border); margin: 2rem 0; }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(8px); }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      nav { padding: 0.8rem 1.2rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      section { padding: 3.5rem 1.2rem; }
+      .sobre-grid  { grid-template-columns: 1fr; }
+      .unip-grid   { grid-template-columns: 1fr; }
+      .salary-grid { grid-template-columns: 1fr; }
+      .eng-grid    { grid-template-columns: 1fr; }
+      .fac-list    { grid-template-columns: repeat(2, 1fr); }
+      .contact-card { padding: 2rem 1.2rem; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2.2rem; }
+      .fac-list { grid-template-columns: 1fr; }
+      .areas-tabs { gap: 0.5rem; }
+      .tab-btn { font-size: 0.72rem; padding: 0.4rem 0.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <a class="nav-logo" href="#hero">TP.SILVA</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#tecnologia">Tecnologia</a></li>
+    <li><a href="#cursos">Cursos</a></li>
+    <li><a href="#salarios">Salários</a></li>
+    <li><a href="#areas">Áreas</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#sobre"       onclick="closeMenu()">Sobre</a>
+  <a href="#tecnologia"  onclick="closeMenu()">Tecnologia</a>
+  <a href="#cursos"      onclick="closeMenu()">Cursos</a>
+  <a href="#faculdades"  onclick="closeMenu()">Faculdades</a>
+  <a href="#salarios"    onclick="closeMenu()">Salários</a>
+  <a href="#areas"       onclick="closeMenu()">Áreas</a>
+  <a href="#roadmap"     onclick="closeMenu()">Roadmap</a>
+  <a href="#engenharias" onclick="closeMenu()">Engenharias</a>
+  <a href="#contato"     onclick="closeMenu()">Contato</a>
+</div>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+  <div class="hero-tag">Analista em Desenvolvimento de Sistemas</div>
+  <h1>Thiago Paulino<br><span>da Silva</span></h1>
+  <p>Graduado em ADS pela UNIP · Entusiasta de TI · Uma das primeiras pessoas com TEA de Jambeiro a concluir o ensino superior</p>
+  <div class="hero-badges">
+    <span class="badge blue">💻 Software &amp; Hardware</span>
+    <span class="badge purple">🎓 ADS – UNIP 2025</span>
+    <span class="badge green">♿ Apoio ao MEC – Acessibilidade</span>
+  </div>
+  <div class="scroll-hint">↓ &nbsp;role para explorar</div>
+</section>
+
+<!-- ─── SOBRE ─── -->
+<section id="sobre">
+  <div class="container">
+    <div class="section-label">// sobre mim</div>
+    <h2 class="section-title">Quem <span>sou eu</span></h2>
+    <div class="sobre-grid">
+      <div class="sobre-text">
+        <p>Tenho 20 anos e concluí o curso superior de <strong>Análise e Desenvolvimento de Sistemas (ADS)</strong> pela Universidade Paulista (UNIP), no período de 2024 a 2025, totalizando 2 anos de graduação.</p>
+        <p>Sou um grande entusiasta da Tecnologia da Informação, com forte interesse nas áreas de software e hardware.</p>
+        <p>Gostei muito da gestão da UNIP e do suporte oferecido às pessoas com deficiência (PcD). A equipe pedagógica e os professores são muito dedicados e sempre prestam apoio aos alunos. Durante meu tempo na universidade, conheci muitas pessoas e fiz muitos amigos.</p>
+        <p>Sou muito grato aos professores e à experiência que tive na UNIP.</p>
+      </div>
+      <div class="sobre-cards">
+        <div class="highlight-card">
+          <div class="icon">🏆</div>
+          <div>
+            <h4>Marco histórico</h4>
+            <p>Uma das primeiras pessoas com Transtorno do Espectro Autista (TEA) da cidade de Jambeiro a concluir o ensino superior pela UNIP.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">🏛️</div>
+          <div>
+            <h4>Selecionado pelo MEC</h4>
+            <p>Convidado pela universidade para reunião com o Ministério da Educação (MEC), contribuindo para a nota de desempenho institucional quanto ao suporte a estudantes com deficiência.</p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">📍</div>
+          <div>
+            <h4>Jambeiro – SP</h4>
+            <p>Formado pela UNIP · Apaixonado por tecnologia, programação e hardware.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── UNIP / MÉDIA ─── -->
+<section id="unip">
+  <div class="container">
+    <div class="section-label">// média do curso</div>
+    <h2 class="section-title">Como funciona a <span>nota em ADS</span></h2>
+    <div class="unip-grid">
+      <div class="formula-box">
+        <p style="color:var(--muted);margin-bottom:1rem;">Média Semestral (MS) – pesos das avaliações:</p>
+        <div class="formula-row"><span>NP1 (Prova 1)</span> <span>Peso 4</span></div>
+        <div class="formula-row"><span>NP2 (Prova 2)</span> <span>Peso 4</span></div>
+        <div class="formula-row"><span>PIM (Trabalho)</span> <span>Peso 2</span></div>
+        <div class="divider"></div>
+        <p style="color:var(--muted);font-size:0.8rem;">Fórmula:</p>
+        <div class="formula">MS = (NP1×4 + PIM×2 + NP2×4) ÷ 10</div>
+        <div class="formula-row"><span>MS ≥ 7</span> <span class="status-chip chip-green">✅ Aprovado direto</span></div>
+        <div class="formula-row"><span>MS &lt; 7</span> <span class="status-chip chip-blue">📝 Faz exame final</span></div>
+        <div class="divider"></div>
+        <div class="formula-row"><span>Média com exame:</span> <span>(MS + Exame) ÷ 2</span></div>
+        <div class="formula-row"><span>Presença mínima:</span> <span>75% 📚</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="highlight-card">
+          <div class="icon">📋</div>
+          <div>
+            <h4>Tipos de curso superior no Brasil</h4>
+            <p style="color:var(--muted);font-size:0.83rem;margin-top:0.4rem;">
+              1. <strong>Sequencial</strong> – Certificado de nível superior<br>
+              2. <strong>Tecnólogo</strong> – Diploma de nível superior<br>
+              3. <strong>Bacharelado</strong> – Diploma de nível superior<br>
+              4. <strong>Licenciatura</strong> – Diploma de nível superior
+            </p>
+          </div>
+        </div>
+        <div class="highlight-card">
+          <div class="icon">⚖️</div>
+          <div>
+            <h4>Fundamentação legal</h4>
+            <p style="color:var(--muted);font-size:0.83rem;margin-top:0.4rem;">
+              Lei nº 9.394/1996 (LDB) · Art. 44, inciso I<br>
+              ✔ Permite curso superior sequencial no Brasil.<br>
+              ✔ É nível superior, mas não é graduação.<br>
+              ✔ Pode dar diploma ou certificado.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── TECNOLOGIA ─── -->
+<section id="tecnologia">
+  <div class="container">
+    <div class="section-label">// conhecimentos de TI</div>
+    <h2 class="section-title">O universo da <span>Tecnologia</span></h2>
+    <div class="tech-grid">
+      <div class="tech-card">
+        <h3>🖥️ Hardware (Físico)</h3>
+        <ul>
+          <li>SSD e HD</li>
+          <li>Processador (CPU)</li>
+          <li>Memória RAM</li>
+          <li>Placa-mãe</li>
+          <li>Fonte de alimentação</li>
+          <li>Placa de vídeo (GPU)</li>
+          <li>Gabinete &amp; Cooler</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <h3>⚙️ Sistemas Operacionais</h3>
+        <ul>
+          <li>Windows</li>
+          <li>Linux</li>
+          <li>macOS</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <h3>💻 IDEs &amp; Desenvolvimento</h3>
+        <ul>
+          <li>VS Code – Web, sistemas e desktop</li>
+          <li>Kotlin – Desenvolvimento Android</li>
+          <li>Xcode (Mac) – Desenvolvimento iOS/Apple</li>
+        </ul>
+      </div>
+      <div class="tech-card">
+        <h3>🧑‍💻 Linguagens de Programação</h3>
+        <ul>
+          <li>HTML, CSS &amp; JavaScript</li>
+          <li>Python</li>
+          <li>C++ e C</li>
+          <li>MySQL e SQL Server</li>
+          <li>C# e PHP</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.5rem;background:var(--surface2);border:1px solid var(--border);border-radius:0.75rem;font-size:0.83rem;color:var(--muted);">
+      ⚠️ <strong style="color:var(--text);">Atenção:</strong> Para desenvolver aplicativos para Apple (iOS) é necessário um MacBook. O desenvolvimento nessa plataforma não funciona em Linux ou Windows — somente no próprio sistema da Apple.
+    </div>
+  </div>
+</section>
+
+<!-- ─── CURSOS ─── -->
+<section id="cursos">
+  <div class="container">
+    <div class="section-label">// top cursos de TI</div>
+    <h2 class="section-title">Os melhores <span>cursos da área</span></h2>
+    <div class="cursos-grid">
+      <div class="curso-card">
+        <div class="nivel">Bacharelado · 5 anos</div>
+        <h3>Engenharia da Computação</h3>
+        <div class="duracao">Hardware + Software + Firmware</div>
+      </div>
+      <div class="curso-card">
+        <div class="nivel">Bacharelado · 5 anos</div>
+        <h3>Engenharia de Software</h3>
+        <div class="duracao">Desenvolvimento de sistemas complexos</div>
+      </div>
+      <div class="curso-card">
+        <div class="nivel">Tecnólogo · 2 anos</div>
+        <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
+        <div class="duracao">Front-end, Back-end e sistemas</div>
+      </div>
+      <div class="curso-card">
+        <div class="nivel">Tecnólogo · 2 anos</div>
+        <h3>Redes de Computadores</h3>
+        <div class="duracao">Infraestrutura e segurança de redes</div>
+      </div>
+      <div class="curso-card">
+        <div class="nivel">Bacharelado · 4 anos</div>
+        <h3>Ciências da Computação</h3>
+        <div class="duracao">Teoria, algoritmos e IA</div>
+      </div>
+      <div class="curso-card">
+        <div class="nivel">Tecnólogo · 2 anos</div>
+        <h3>Jogos Digitais</h3>
+        <div class="duracao">Game design, Unity e Unreal Engine</div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;padding:1rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:0.75rem;font-size:0.83rem;color:var(--muted);">
+      💡 <strong style="color:var(--text);">Dica especial:</strong> A UNICV disponibiliza graduações em que é possível converter cursos técnicos em cursos superiores (tecnólogo), com duração de 1 ano e meio — válido somente para a modalidade técnico → tecnólogo.
+    </div>
+  </div>
+</section>
+
+<!-- ─── FACULDADES ─── -->
+<section id="faculdades">
+  <div class="container">
+    <div class="section-label">// ranking de faculdades</div>
+    <h2 class="section-title">Top <span>faculdades de TI</span></h2>
+    <div class="fac-list">
+      <a class="fac-item" href="https://www.fiap.com.br" target="_blank" rel="noopener"><span class="fac-rank">1°</span><span class="fac-name">FIAP</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.unip.br" target="_blank" rel="noopener"><span class="fac-rank">2°</span><span class="fac-name">UNIP</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.cruzeirodosul.edu.br" target="_blank" rel="noopener"><span class="fac-rank">3°</span><span class="fac-name">Cruzeiro do Sul</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.unicv.edu.br" target="_blank" rel="noopener"><span class="fac-rank">4°</span><span class="fac-name">UNICV</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.pucsp.br" target="_blank" rel="noopener"><span class="fac-rank">5°</span><span class="fac-name">PUC</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.ibmec.com.br" target="_blank" rel="noopener"><span class="fac-rank">6°</span><span class="fac-name">IBMEC</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.anhembi.br" target="_blank" rel="noopener"><span class="fac-rank">7°</span><span class="fac-name">Anhembi Morumbi</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.anhanguera.com" target="_blank" rel="noopener"><span class="fac-rank">8°</span><span class="fac-name">Anhanguera</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.uninter.com" target="_blank" rel="noopener"><span class="fac-rank">9°</span><span class="fac-name">UNINTER</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.sp.senac.br" target="_blank" rel="noopener"><span class="fac-rank">10°</span><span class="fac-name">SENAC</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www5.usp.br" target="_blank" rel="noopener"><span class="fac-rank">11°</span><span class="fac-name">USP</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.mec.gov.br/instituicoes-de-ensino" target="_blank" rel="noopener"><span class="fac-rank">12°</span><span class="fac-name">Federais</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.unitau.br" target="_blank" rel="noopener"><span class="fac-rank">13°</span><span class="fac-name">UNITAU</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://www.uniasselvi.com.br" target="_blank" rel="noopener"><span class="fac-rank">14°</span><span class="fac-name">UNIASSELVI</span><span class="fac-link-icon">↗</span></a>
+      <a class="fac-item" href="https://estacio.br" target="_blank" rel="noopener"><span class="fac-rank">15°</span><span class="fac-name">Estácio</span><span class="fac-link-icon">↗</span></a>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.5rem;background:var(--surface2);border:1px solid var(--border);border-radius:0.75rem;font-size:0.83rem;color:var(--muted);">
+      📌 <strong style="color:var(--text);">Hardware:</strong> O melhor curso superior nessa área é Engenharia da Computação (ex.: FIAP – presencial). Para quem prefere o técnico: SENAI.
+    </div>
+  </div>
+</section>
+
+<!-- ─── SALÁRIOS ─── -->
+<section id="salarios">
+  <div class="container">
+    <div class="section-label">// mercado de trabalho</div>
+    <h2 class="section-title">Salários de <span>programadores</span> no Brasil</h2>
+    <div class="salary-grid">
+      <div class="salary-card jr">
+        <div class="salary-level">Júnior</div>
+        <div class="salary-range">R$ 5k – 8k</div>
+        <div class="salary-exp">de 2 a 5 anos de experiência</div>
+      </div>
+      <div class="salary-card pl">
+        <div class="salary-level">Pleno</div>
+        <div class="salary-range">R$ 10k – 15k</div>
+        <div class="salary-exp">de 5 a 10 anos de experiência</div>
+      </div>
+      <div class="salary-card sr">
+        <div class="salary-level">Sênior</div>
+        <div class="salary-range">R$ 15k – 30k</div>
+        <div class="salary-exp">mais de 10 anos de experiência</div>
+      </div>
+    </div>
+    <div class="salary-note">
+      ⚠️ Os valores podem variar conforme o porte da empresa (pequena ou grande). Profissionais com <strong>inglês ou espanhol</strong> têm acesso a salários consideravelmente melhores.
+    </div>
+  </div>
+</section>
+
+<!-- ─── ÁREAS DE ATUAÇÃO ─── -->
+<section id="areas">
+  <div class="container">
+    <div class="section-label">// carreiras em TI</div>
+    <h2 class="section-title">Áreas de <span>atuação</span></h2>
+    <div class="areas-tabs">
+      <button class="tab-btn active" onclick="switchTab('ads')">ADS / Eng. Computação</button>
+      <button class="tab-btn" onclick="switchTab('games')">Jogos / Eng. Software</button>
+      <button class="tab-btn" onclick="switchTab('redes')">Redes</button>
+      <button class="tab-btn" onclick="switchTab('cc')">Ciências da Computação</button>
+    </div>
+    <div class="tab-content active" id="tab-ads">
+      <div class="area-chip">Desenvolvedor de Software (Front-end / Back-end / Full Stack)</div>
+      <div class="area-chip">Programador Web ou Mobile</div>
+      <div class="area-chip">Analista de Sistemas</div>
+      <div class="area-chip">Analista de Requisitos</div>
+      <div class="area-chip">Analista de Suporte / Helpdesk</div>
+      <div class="area-chip">QA / Testes de Software</div>
+      <div class="area-chip">Engenheiro de Hardware</div>
+      <div class="area-chip">Desenvolvedor de Sistemas Embarcados</div>
+      <div class="area-chip">Programador de baixo nível (C / C++)</div>
+      <div class="area-chip">Desenvolvimento de chips e circuitos</div>
+      <div class="area-chip">Automação industrial</div>
+      <div class="area-chip">IoT – Internet das Coisas</div>
+    </div>
+    <div class="tab-content" id="tab-games">
+      <div class="area-chip">Engenheiro de Software</div>
+      <div class="area-chip">Arquiteto de Software</div>
+      <div class="area-chip">Desenvolvedor Full Stack</div>
+      <div class="area-chip">Gerente de Projetos de TI</div>
+      <div class="area-chip">DevOps</div>
+      <div class="area-chip">Especialista em Qualidade de Software (QA)</div>
+      <div class="area-chip">Desenvolvedor de Games</div>
+      <div class="area-chip">Game Designer</div>
+      <div class="area-chip">Programador de jogos (Unity / Unreal)</div>
+      <div class="area-chip">Modelador 3D para jogos</div>
+      <div class="area-chip">Designer de personagens</div>
+      <div class="area-chip">Testador de jogos (Game Tester)</div>
+    </div>
+    <div class="tab-content" id="tab-redes">
+      <div class="area-chip">Administrador de Redes</div>
+      <div class="area-chip">Analista de Infraestrutura</div>
+      <div class="area-chip">Especialista em Segurança de Redes</div>
+      <div class="area-chip">Engenheiro de Redes</div>
+      <div class="area-chip">Cloud / Computação em Nuvem</div>
+      <div class="area-chip">Suporte de Rede</div>
+    </div>
+    <div class="tab-content" id="tab-cc">
+      <div class="area-chip">Desenvolvedor de Software</div>
+      <div class="area-chip">Cientista de Dados</div>
+      <div class="area-chip">Engenheiro de IA</div>
+      <div class="area-chip">Pesquisador em Tecnologia</div>
+      <div class="area-chip">Segurança da Informação</div>
+      <div class="area-chip">Arquiteto de Sistemas</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ROADMAP / DEV ─── -->
+<section id="roadmap">
+  <div class="container">
+    <div class="section-label">// como se tornar dev</div>
+    <h2 class="section-title">Requisitos para ser um <span>bom programador</span></h2>
+    <div class="roadmap-list">
+      <div class="roadmap-item">
+        <div class="roadmap-num">1</div>
+        <div>
+          <h4>Básico de tecnologia e informática</h4>
+          <p>Entender como computadores e sistemas operacionais funcionam é o ponto de partida essencial.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">2</div>
+        <div>
+          <h4>Lógica de programação</h4>
+          <p>Base fundamental para aprender qualquer linguagem com solidez e eficiência.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">3</div>
+        <div>
+          <h4>HTML, CSS e JavaScript – Front-end</h4>
+          <p>Fundamentos da web: estrutura, estilo e interatividade para criar interfaces modernas.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">4</div>
+        <div>
+          <h4>Git, GitHub, Banco de Dados, APIs e Frameworks</h4>
+          <p>Ferramentas profissionais do mercado: versionamento de código, persistência de dados e integração de sistemas. Exemplos: Pygame (Python), VS Code.</p>
+        </div>
+      </div>
+      <div class="roadmap-item">
+        <div class="roadmap-num">5</div>
+        <div>
+          <h4>Uma linguagem de Back-end</h4>
+          <p>Escolha uma para se aprofundar: Python, C#, C++, Java ou JavaScript (Node.js).</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;">
+      <h3 style="font-size:1.1rem;margin-bottom:1rem;">🎓 Como aprender sem pagar (cursos gratuitos)</h3>
+      <div class="tech-grid">
+        <div class="tech-card">
+          <h3>▶ Via YouTube</h3>
+          <ul>
+            <li>Gustavo Guanabara</li>
+            <li>Comunidade Hashtag</li>
+            <li>Pietro Martins de Oliveira</li>
+            <li>Cursos de Full Stack, Front-end, Back-end e lógica</li>
+          </ul>
+        </div>
+        <div class="tech-card">
+          <h3>🖥️ Onde praticar</h3>
+          <ul>
+            <li>PC com Windows ou Linux é o ideal</li>
+            <li>IDE recomendada: VS Code</li>
+            <li>Celular: apenas para assistir aulas</li>
+            <li>Prática real só em computador</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── ENGENHARIAS ─── -->
+<section id="engenharias">
+  <div class="container">
+    <div class="section-label">// áreas parecidas com TI</div>
+    <h2 class="section-title">Engenharias de <span>tecnologia</span></h2>
+    <div class="eng-grid">
+      <div class="eng-card">
+        <div class="emoji">🤖</div>
+        <h3>Engenharia Mecatrônica</h3>
+        <p>Une mecânica + eletrônica + programação para criar máquinas e robôs inteligentes.</p>
+        <p style="font-size:0.82rem;color:var(--muted);">Robótica, indústria, automação de máquinas, manutenção de sistemas inteligentes.</p>
+        <div class="eng-salary">R$ 8k – 17k</div>
+      </div>
+      <div class="eng-card">
+        <div class="emoji">⚡</div>
+        <h3>Engenharia Eletrônica</h3>
+        <p>Estuda circuitos, placas eletrônicas e sistemas eletrônicos (computadores, celulares, equipamentos).</p>
+        <p style="font-size:0.82rem;color:var(--muted);">Desenvolvimento de placas, equipamentos eletrônicos, telecomunicações.</p>
+        <div class="eng-salary">R$ 7k – 12k</div>
+      </div>
+      <div class="eng-card">
+        <div class="emoji">🏭</div>
+        <h3>Engenharia de Automação e Controle</h3>
+        <p>Cria sistemas automáticos que controlam máquinas e processos industriais.</p>
+        <p style="font-size:0.82rem;color:var(--muted);">Controle de processos industriais, programação de máquinas, fábricas automatizadas.</p>
+        <div class="eng-salary">R$ 7k – 13k</div>
+      </div>
+    </div>
+    <div style="margin-top:2rem;background:var(--surface2);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;">
+      <h4 style="margin-bottom:1rem;font-size:0.95rem;">⚙️ Diferenças entre as engenharias de tecnologia</h4>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;font-size:0.83rem;color:var(--muted);">
+        <div><strong style="color:var(--text);">Engenharia da Computação</strong><br>→ Computadores, software e hardware.</div>
+        <div><strong style="color:var(--text);">Engenharia Mecatrônica</strong><br>→ Robôs e máquinas inteligentes.</div>
+        <div><strong style="color:var(--text);">Engenharia Eletrônica</strong><br>→ Circuitos e equipamentos eletrônicos.</div>
+        <div><strong style="color:var(--text);">Eng. de Automação e Controle</strong><br>→ Controle de máquinas e processos industriais. ⚙️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTATO ─── -->
+<section id="contato">
+  <div class="container">
+    <div class="section-label">// vamos nos conectar</div>
+    <h2 class="section-title">Entre em <span>contato</span></h2>
+    <div class="contact-card">
+      <h3>Thiago Paulino da Silva</h3>
+      <p>Analista em Desenvolvimento de Sistemas · UNIP 2025</p>
+      <p style="font-size:0.83rem;color:var(--muted);margin-bottom:1.5rem;">💼 O melhor lugar para encontrar emprego na área de tecnologia é o LinkedIn — acesse e conecte-se com profissionais do mercado!</p>
+      <div class="contact-links">
+        <a class="contact-btn btn-primary" href="https://linkedin.com" target="_blank" rel="noopener">
+          🔗 LinkedIn
+        </a>
+        <a class="contact-btn btn-outline" href="https://unip.br" target="_blank" rel="noopener">
+          🎓 UNIP
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <p>© 2025 Thiago Paulino da Silva · ADS – UNIP · Jambeiro, SP</p>
+  <p style="margin-top:0.4rem;font-size:0.7rem;">Área de TI, Faculdades e Salários</p>
+</footer>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+
+  // Tabs
+  function switchTab(id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // Scroll animation (Intersection Observer)
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll(
+    '.tech-card, .curso-card, .fac-item, .salary-card, .eng-card, .highlight-card, .area-chip, .roadmap-item'
+  ).forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
